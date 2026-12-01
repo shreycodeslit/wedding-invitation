@@ -20,7 +20,7 @@ PICTURE: the live checklist itself, under a toran of genda flowers and mango lea
 COLOUR and TYPE: maroon band, white list, marigold accent; Baloo 2 headings, Hind body
 LAYOUT: one calm column to 760px; header band, sticky day tabs, sections, floating add button
 */
-:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#170a10);--card:light-dark(#fff,#22111a);--ink:light-dark(#2a0e19,#f7eaee);--mut:light-dark(#76606a,#bfa9b2);--line:light-dark(#efe2e6,#3b2431);--band:light-dark(#7c1239,#41091f);--gold:light-dark(#f2a10c,#ffb52e);--soft:light-dark(#fff1d3,#3a280d);--acc:light-dark(#7c1239,#ff9cbf);--on:light-dark(#fff,#2a0e19);--tb:light-dark(#ffc54d,#7c1239);--red:light-dark(#b3202a,#ff8080)}
+:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#170a10);--card:light-dark(#fff,#22111a);--ink:light-dark(#2a0e19,#f7eaee);--mut:light-dark(#76606a,#bfa9b2);--line:light-dark(#efe2e6,#3b2431);--band:light-dark(#7c1239,#41091f);--gold:light-dark(#f2a10c,#ffb52e);--soft:light-dark(#fff1d3,#3a280d);--acc:light-dark(#7c1239,#ff9cbf);--on:light-dark(#fff,#2a0e19);--tb:light-dark(#ffc54d,#7c1239);--red:light-dark(#b3202a,#ff8080);--faint:light-dark(#9c8790,#8e7984)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
 button,input,textarea{font:inherit;color:inherit}
@@ -64,13 +64,17 @@ ul{list-style:none;margin:0;padding:0}
 .task.done>.chk svg,.subs li.done .chk svg{background:var(--acc);color:var(--on)}
 .chk.sm svg{width:22px;height:22px;border-radius:6px}
 .tb{padding:9px 0 6px}
-.tb[data-act]{cursor:pointer}
+.tt[data-act]{cursor:pointer}
 .tt{margin:0;font-weight:500;font-size:17px;line-height:1.35}
 .task.done>.tb .tt{text-decoration:line-through;color:var(--mut)}
 .cv{display:inline-block;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-3px) rotate(45deg);margin-left:10px}
 .cv.up{transform:translateY(1px) rotate(-135deg)}
-.meta{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--mut)}
+.meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px;color:var(--mut)}
 .who{background:var(--soft);color:var(--ink);border-radius:6px;padding:0 8px;font-weight:600}
+.asg{border:0;background:none;padding:0;min-height:36px;font-size:14px;color:var(--mut);text-align:left;cursor:pointer}
+.none{color:var(--acc);font-weight:600}
+.by{margin:0;font-size:13px;color:var(--faint)}
+.ro .asg{pointer-events:none}
 .ed{width:44px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:10px}
 .ed svg{width:20px;height:20px}
 .det{grid-column:2/4;padding:0 0 8px}
@@ -152,12 +156,13 @@ textarea.fi{min-height:64px;resize:vertical}
       <label>Day<input class="fi" id="fD" type="date"></label>
       <label>Section<input class="fi" id="fS" list="secList" autocomplete="off" placeholder="e.g. Decor"></label>
     </div>
-    <label>Who's on it<input class="fi" id="fW" list="whoList" autocomplete="off" placeholder="Name (optional)"></label>
+    <label>Assigned to<input class="fi" id="fW" list="whoList" autocomplete="off" placeholder="Name, e.g. Rahul"></label>
     <label>Note<textarea class="fi" id="fN" placeholder="Phone number, shop name, anything useful"></textarea></label>
     <div class="lab">Smaller parts
       <div id="fSubs"></div>
       <div class="addrow"><input class="fi" id="fNS" placeholder="Add a part, e.g. 10 genda mala" aria-label="New part"><button type="button" id="fAddS">Add</button></div>
     </div>
+    <p class="by" id="fBy"></p>
     <div class="foot">
       <button type="button" class="del" id="fDel">Delete task</button>
       <button type="button" class="ghost" id="fCancel">Cancel</button>
@@ -194,7 +199,7 @@ const SEED=[
  {id:'t11',title:'Connect with the anchor',section:'Coordination',order:11},
  {id:'t12',title:'Check with photographer regarding all functions',section:'Coordination',order:12},
  {id:'t13',title:"Book car to Khajuraho for Shyam Bhaiya's friends",section:'Transport',order:13}
-].map(t=>({id:t.id,title:t.title,day:'2026-12-01',section:t.section,who:'',note:'',order:t.order,done:false,subs:(t.subs||[]).map((s,i)=>({id:t.id+'s'+i,text:s,done:false})),updatedAt:Date.now(),updatedBy:null,lastAction:'add'}));
+].map(t=>({id:t.id,title:t.title,day:'2026-12-01',section:t.section,who:'',note:'',order:t.order,done:false,subs:(t.subs||[]).map((s,i)=>({id:t.id+'s'+i,text:s,done:false})),updatedAt:Date.now(),updatedBy:null,lastAction:'add',createdBy:'Shrey'}));
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,7 +219,7 @@ const VERB={done:'ticked off',undone:'unticked',sub:'updated',edit:'edited',add:
 const OFFLINE="You're offline. Keep ticking; your changes will sync when the internet is back.";
 const KEY=decodeURIComponent((location.hash||'').slice(1)).trim();
 
-let fs=null,col=null,tasks=[],ready=false,ro=false,confirmed=false,pending=false,me=LS.get('wc-name')||'',asked=false;
+let afterName=null,fs=null,col=null,tasks=[],ready=false,ro=false,confirmed=false,pending=false,me=LS.get('wc-name')||'',asked=false;
 let sel=today(),filter='all',q='',flip=new Set(),editing=null,subs=[],undoFn=null,toastT=0,delArm=0,loadT=0;
 const sheet=$('#sheet'),nameDlg=$('#nameDlg');
 
@@ -224,19 +229,19 @@ function setRO(v){ro=v;document.body.classList.toggle('ro',v)}
 const who=n=>n&&n===me?'You':(n||'Someone');
 const byOrder=(a,b)=>(a.order||0)-(b.order||0);
 function dayList(){const s=new Set(tasks.map(t=>t.day).filter(isDay));const t=today();s.add(t);s.add(plus(t,1));if(sel!=='all'&&isDay(sel))s.add(sel);return[...s].sort()}
-function match(t){if(filter==='todo'&&t.done)return false;if(filter==='done'&&!t.done)return false;if(!q)return true;return[t.title,t.section,t.who,t.note,...(t.subs||[]).map(s=>s.text)].join(' ').toLowerCase().includes(q)}
+function match(t){if(filter==='todo'&&t.done)return false;if(filter==='done'&&!t.done)return false;if(!q)return true;return[t.title,t.section,t.who,t.createdBy,t.note,...(t.subs||[]).map(s=>s.text)].join(' ').toLowerCase().includes(q)}
 function isOpen(t){const def=!t.done;return flip.has(t.id)?!def:def}
 
 function row(t,carry){
   const ss=t.subs||[],sd=ss.filter(s=>s.done).length,exp=!!(ss.length||t.note),op=exp&&isOpen(t),meta=[];
-  if(t.who)meta.push('<span class="who">'+esc(t.who)+'</span>');
+  meta.push('<button class="asg" data-act="assign" aria-label="Assigned to '+esc(t.who||'nobody')+', tap to change">Assigned to: '+(t.who?'<b class="who">'+esc(t.who)+'</b>':'<span class="none">Not assigned</span>')+'</button>');
   if(ss.length)meta.push('<span>'+sd+'/'+ss.length+' parts done</span>');
   if(carry||sel==='all')meta.push('<span>'+esc(dayName(t.day))+'</span>');
-  if(t.updatedBy)meta.push('<span>'+esc(who(t.updatedBy))+' · '+esc(ago(t.updatedAt||0))+'</span>');
+  const by='Created by '+esc(t.createdBy||'Shrey')+(t.updatedBy&&t.lastAction!=='add'?' · Updated by '+esc(who(t.updatedBy))+', '+esc(ago(t.updatedAt||0)):'');
   return '<li class="task'+(t.done?' done':'')+'" data-id="'+esc(t.id)+'">'
     +'<button class="chk" data-act="toggle" role="checkbox" aria-checked="'+!!t.done+'" aria-label="'+esc(t.title)+'">'+TICK+'</button>'
-    +'<div class="tb"'+(exp?' data-act="open" role="button" tabindex="0" aria-expanded="'+op+'"':'')+'><p class="tt">'+esc(t.title)+(exp?'<span class="cv'+(op?' up':'')+'"></span>':'')+'</p>'
-    +(meta.length?'<p class="meta">'+meta.join('')+'</p>':'')+'</div>'
+    +'<div class="tb"><p class="tt"'+(exp?' data-act="open" role="button" tabindex="0" aria-expanded="'+op+'"':'')+'>'+esc(t.title)+(exp?'<span class="cv'+(op?' up':'')+'"></span>':'')+'</p>'
+    +'<p class="meta">'+meta.join('')+'</p><p class="by">'+by+'</p></div>'
     +'<button class="ed" data-act="edit" aria-label="Edit '+esc(t.title)+'">'+PEN+'</button>'
     +(op?'<div class="det">'+(t.note?'<p class="nt">'+esc(t.note)+'</p>':'')
       +(ss.length?'<ul class="subs">'+ss.map(s=>'<li class="'+(s.done?'done':'')+'"><button class="chk sm" data-act="sub" data-sid="'+esc(s.id)+'" role="checkbox" aria-checked="'+!!s.done+'" aria-label="'+esc(s.text)+'">'+TICK+'</button><span>'+esc(s.text)+'</span></li>').join('')+'</ul>':'')+'</div>':'')
@@ -299,10 +304,11 @@ $('#list').addEventListener('click',e=>{
   const li=b.closest('.task'),t=li&&live(li.dataset.id);if(!t)return;
   if(act==='open'){flip.has(t.id)?flip.delete(t.id):flip.add(t.id);render()}
   else if(act==='edit')openSheet(t);
+  else if(act==='assign')openSheet(t,null,true);
   else if(act==='toggle')toggle(t);
   else if(act==='sub')subToggle(t.id,b.dataset.sid);
 });
-$('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tb[data-act]')){e.preventDefault();e.target.click()}});
+$('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-act="open"]')){e.preventDefault();e.target.click()}});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){sel=b.dataset.day;render()}});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;for(const x of $('#seg').children)x.setAttribute('aria-pressed',x===b);render()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
@@ -312,10 +318,12 @@ $('#toast button').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('#
 function askName(){$('#nIn').value=me;nameDlg.showModal();$('#nIn').focus()}
 $('#nameBtn').addEventListener('click',askName);
 $('#nSkip').addEventListener('click',()=>nameDlg.close());
+nameDlg.addEventListener('close',()=>{const f=afterName;afterName=null;if(f)setTimeout(f,0)});
 $('#nf').addEventListener('submit',e=>{e.preventDefault();me=$('#nIn').value.trim().slice(0,30);LS.set('wc-name',me);nameDlg.close();render()});
 
-function openSheet(t,sec){
+function openSheet(t,sec,focusWho){
   if(ro||!col)return;
+  if(!t&&!me){afterName=()=>openSheet(null,sec);askName();return}
   editing=t?t.id:null;delArm=0;
   $('#sTitle').textContent=t?'Edit task':'New task';
   $('#fT').value=t?t.title||'':'';
@@ -326,7 +334,8 @@ function openSheet(t,sec){
   $('#fNS').value='';
   subs=t?(t.subs||[]).map(s=>({id:s.id,text:s.text,done:!!s.done})):[];
   drawSubs();$('#fDel').hidden=!t;$('#fDel').textContent='Delete task';
-  sheet.showModal();if(!t)$('#fT').focus();
+  $('#fBy').textContent=t?'Created by '+(t.createdBy||'Shrey')+'. This can\u2019t be changed.':'Created by '+(me||'Someone');
+  sheet.showModal();if(focusWho){$('#fW').focus();$('#fW').select()}else if(!t)$('#fT').focus();
 }
 function drawSubs(){$('#fSubs').innerHTML=subs.map((s,i)=>'<div class="srow"><input class="fi" value="'+esc(s.text)+'" data-i="'+i+'" aria-label="Part '+(i+1)+'"><button type="button" class="x" data-i="'+i+'" aria-label="Remove part '+(i+1)+'">×</button></div>').join('')}
 function addSub(){const i=$('#fNS'),v=i.value.trim();if(!v)return;subs.push({id:rid(),text:v,done:false});i.value='';drawSubs();i.focus()}
@@ -352,7 +361,7 @@ function save(){
       return col.doc(id).update({...data,subs:mine.map(s=>({...s,done:s.id in was?was[s.id]:s.done})),...stamp('edit')})});
     toast('Saved');
   }else{const ref=col.doc();
-    write(()=>ref.set({...data,subs:mine,done:false,order:Date.now(),...stamp('add')}));
+    write(()=>ref.set({...data,subs:mine,done:false,order:Date.now(),createdBy:me||'Someone',...stamp('add')}));
     toast('Task added');if(sel!=='all'&&data.day!==sel)sel=data.day;
   }
   sheet.close();render();
